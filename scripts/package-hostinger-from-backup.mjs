@@ -60,6 +60,7 @@ for (const name of [
   cpSync(`scripts/${name}`, path.join(source, "scripts", name));
 for (const name of [
   "package-lock.json",
+  "database.sql",
   "next.config.ts",
   "tsconfig.json",
   "next-env.d.ts",
