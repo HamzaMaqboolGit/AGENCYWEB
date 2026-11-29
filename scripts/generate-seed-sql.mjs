@@ -52,7 +52,7 @@ for (const [i,[slug,title,category,description]] of articles.entries()) content(
 for (const [i,[slug,title,answer]] of faqs.entries()) content("faqs",slug,title,"",{answer,category:"General"},i);
 const sections = [
   ["hero","We Transform Ideas Into Stunning Websites","Elevate your online presence with thoughtful design, seamless user experiences, and carefully crafted development.",{kind:"hero",ctaLabel:"Book a call",ctaUrl:"/contact"}],
-  ["gallery","Selected design explorations","",{kind:"gallery",items:projects.map(([slug,title],i)=>({title,image:`/art/device-${i}.svg`,url:`/portfolio/${slug}`}))}],
+  ["gallery","Selected design explorations","",{kind:"gallery",items:[0,1,2,3,2,3,4,5].map((projectIndex,i)=>({title:projects[projectIndex][1],image:`/art/device-${i}.svg`,url:`/portfolio/${projects[projectIndex][0]}`}))}],
   ["about","Designing Online Encounters That Motivate","A considered eye and a curious mind. We connect your ambition with thoughtful design to create digital experiences with a clear sense of purpose.",{kind:"about",body:"From the first conversation to the final detail, collaboration is at the heart of our process.",image:"/team.jpg",ctaLabel:"More info",ctaUrl:"/about"}],
   ["portfolio","High-quality work delivered thoughtfully.","Explore original, self-initiated design concepts, made with intention.",{kind:"portfolio"}],
   ["services","Services designed to empower your digital presence.","A connected approach to strategy, identity, design and development.",{kind:"services"}],
