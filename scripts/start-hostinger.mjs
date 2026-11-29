@@ -14,6 +14,15 @@ const migration = spawnSync(process.execPath, [path.resolve("scripts/prisma.mjs"
 });
 if (migration.status !== 0)
   throw new Error("Database migrations failed; refusing to start the application.");
+
+// Seed the initial CMS content/settings after migrations. The seed uses
+// upserts, so repeated deploys do not duplicate records.
+const seed = spawnSync(process.execPath, [path.resolve("node_modules/tsx/dist/cli.mjs"), "scripts/seed.ts"], {
+  stdio: "inherit",
+  env: { ...process.env, NODE_ENV: "production" },
+});
+if (seed.status !== 0)
+  throw new Error("Database seed failed; refusing to start the application.");
 for (const location of [
   process.env.MEDIA_DIRECTORY || "./storage/media",
   process.env.STORE_FILE_DIRECTORY || "./storage/store-private",
