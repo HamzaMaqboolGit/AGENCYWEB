@@ -1,28 +1,12 @@
-import { spawn, spawnSync } from "node:child_process";
+import { spawn } from "node:child_process";
 import { mkdir } from "node:fs/promises";
 import path from "node:path";
 const port = Number(process.env.PORT || 3000);
 if (!Number.isInteger(port) || port < 1 || port > 65535)
   throw new Error("PORT must be a valid port number.");
 
-// Hostinger creates the MySQL database separately from the application. Apply
-// committed Prisma migrations before starting Next.js so a fresh database is
-// usable immediately. `migrate deploy` is idempotent and never resets data.
-const migration = spawnSync(process.execPath, [path.resolve("scripts/prisma.mjs"), "migrate", "deploy"], {
-  stdio: "inherit",
-  env: { ...process.env, NODE_ENV: "production" },
-});
-if (migration.status !== 0)
-  throw new Error("Database migrations failed; refusing to start the application.");
-
-// Seed the initial CMS content/settings after migrations. The seed uses
-// upserts, so repeated deploys do not duplicate records.
-const seed = spawnSync(process.execPath, [path.resolve("node_modules/tsx/dist/cli.mjs"), "scripts/seed.ts"], {
-  stdio: "inherit",
-  env: { ...process.env, NODE_ENV: "production" },
-});
-if (seed.status !== 0)
-  throw new Error("Database seed failed; refusing to start the application.");
+// Startup must not mutate the production database. Run migrations/seeding as
+// an explicit, separately reviewed maintenance operation when required.
 for (const location of [
   process.env.MEDIA_DIRECTORY || "./storage/media",
   process.env.STORE_FILE_DIRECTORY || "./storage/store-private",
