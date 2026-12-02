@@ -88,10 +88,15 @@ export default function RolesManager({
   }, [load]);
   const role = roles?.find((r) => r.id === selected) || roles?.[0];
   useEffect(() => {
-    setGrants(role?.permissions.map((p) => p.permission.key) || []);
-  }, [role]);
+    setGrants(
+      role?.name === "Super Admin"
+        ? all
+        : role?.permissions.map((p) => p.permission.key) || [],
+    );
+  }, [role, all]);
+  const isSuperAdmin = role?.name === "Super Admin";
   const editable =
-    role?.name !== "Super Admin" && permissions.includes("roles:write");
+    !isSuperAdmin && permissions.includes("roles:write");
   async function mutate(body: object, method: string) {
     setBusy(true);
     try {
@@ -158,6 +163,21 @@ export default function RolesManager({
             and publish are independent operations. Super Admin access is fixed
             for account recovery.
           </p>
+          <div style={{ display: "flex", gap: 10, marginBottom: 18 }}>
+            <button
+              type="button"
+              className="a-button a-button-secondary"
+              disabled={!editable}
+              onClick={() => setGrants(all)}
+            >
+              Select all permissions
+            </button>
+            {isSuperAdmin && (
+              <span className="a-muted" style={{ alignSelf: "center" }}>
+                All permissions enabled for Super Admin
+              </span>
+            )}
+          </div>
           <div className="a-permission-columns">
             {groups.map((group) => (
               <section key={group.title}>
