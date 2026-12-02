@@ -180,7 +180,7 @@ export default function WebsiteSettings({
       </div>
       <div className={module === "settings" ? "a-settings-grid" : ""}>
         {module === "settings" && (
-          <nav className="a-section-nav" aria-label="Settings sections">
+          <nav className="a-section-nav a-settings-navigation" aria-label="Settings sections">
             {settingsTabs.map((t) => (
               <button
                 key={t.key}
@@ -205,7 +205,7 @@ export default function WebsiteSettings({
             </label>
           </div>
         )}
-        <div>
+        <div className="a-settings-content">
           {module === "settings" && tab === "email" ? (
             <EmailSettings />
           ) : (

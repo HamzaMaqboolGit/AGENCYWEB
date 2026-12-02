@@ -138,8 +138,8 @@ export default function RolesManager({
           </button>
         )}
       </div>
-      <div className="a-settings-grid">
-        <nav className="a-section-nav">
+      <div className="admin-split-layout">
+        <nav className="a-section-nav admin-split-navigation">
           {roles.map((r) => (
             <button
               key={r.id}
@@ -156,7 +156,7 @@ export default function RolesManager({
             </button>
           ))}
         </nav>
-        <div className="a-panel">
+        <div className="a-panel admin-split-content">
           <h2>{role?.name} — Permissions</h2>
           <p className="a-muted">
             Permissions are checked by the server. View, create, edit, delete
