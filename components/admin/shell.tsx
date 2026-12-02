@@ -341,10 +341,8 @@ export default function AdminShell({
       } catch {}
     }
     refresh();
-    const timer = setInterval(refresh, 10000);
     return () => {
       alive = false;
-      clearInterval(timer);
     };
   }, [admin.permissions, router]);
   async function logout(all = false) {
