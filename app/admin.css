@@ -81,6 +81,7 @@
   justify-content: space-between;
   padding: 24px 18px 20px 25px;
   min-height: 91px;
+  flex: 0 0 auto;
 }
 .a-sidebar .logo {
   font-size: 23px;
@@ -117,6 +118,7 @@
   scrollbar-width: thin;
   scrollbar-color: var(--navy-800) transparent;
   flex: 1;
+  min-height: 0;
   padding: 0 14px 20px;
 }
 .a-nav-group {
@@ -177,6 +179,7 @@
   border-radius: 12px;
   font-size: 12px;
   white-space: nowrap;
+  flex: 0 0 auto;
 }
 .a-sidebar-footer small {
   display: block;
@@ -988,6 +991,13 @@
 .a-users-table { min-width: 980px; table-layout: auto; }
 .a-users-table td { padding: 16px 14px; vertical-align: middle; }
 .a-users-table .a-button-row { gap: 6px; flex-wrap: nowrap !important; }
+.a-user-actions { position: relative; }
+.a-user-actions summary { list-style: none; cursor: pointer; display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid var(--border); border-radius: 9px; }
+.a-user-actions summary::-webkit-details-marker { display: none; }
+.a-user-actions[open] summary { background: var(--navy-100); }
+.a-user-actions-menu { position: absolute; right: 0; top: calc(100% + 6px); z-index: 120; min-width: 190px; padding: 8px; display: grid; gap: 5px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 16px 36px rgb(15 31 63 / 18%); }
+.a-user-actions-menu button, .a-user-actions-menu a { width: 100%; justify-content: flex-start; }
+.a-user-actions-menu select { width: 100%; }
 .a-user-permissions-editor { border: 1px solid var(--border); border-radius: 14px; padding: 14px; }
 .a-user-permissions-editor legend { font-weight: 600; padding: 0 6px; }
 .a-pagination {
@@ -2666,7 +2676,7 @@
 }
 .a-settings-grid {
   display: grid;
-  grid-template-columns: 210px minmax(0, 1fr);
+  grid-template-columns: 240px minmax(0, 1fr);
   gap: 24px;
   align-items: start;
   min-width: 0;

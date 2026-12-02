@@ -18,6 +18,7 @@ import {
   Copy,
   Trash2,
   Pencil,
+  MoreVertical,
 } from "lucide-react";
 import { toast } from "sonner";
 import { authClient } from "@/lib/auth-client";
@@ -370,7 +371,7 @@ export default function SystemScreen({
                         </p>
                       </td>
                       <td>
-                        <Badge status={u.disabled ? "disabled" : "published"} />
+                        <Badge status={u.disabled ? "disabled" : "active"} label={u.disabled ? "Disabled" : "Active"} />
                       </td>
                       <td>
                         {u.logs?.[0] ? (
@@ -383,33 +384,33 @@ export default function SystemScreen({
                       <td>
                         {u.id !== admin.id &&
                           admin.permissions.includes("users:write") && (
-                            <div className="a-button-row">
+                            <details className="a-user-actions">
+                              <summary aria-label={`Actions for ${u.name}`}><MoreVertical size={17} /></summary>
+                              <div className="a-user-actions-menu">
                               <button
-                                className="a-icon-button"
+                                className="a-button secondary small"
+                                type="button"
                                 aria-label={`Edit ${u.name}`}
                                 onClick={() => setEditingUser(u)}
                               >
-                                <Pencil size={16} />
+                                <Pencil size={14} /> Edit
                               </button>
-                              <SelectInput
-                                label={`Role for ${u.name}`}
+                              <select
+                                aria-label={`Role for ${u.name}`}
                                 value={u.roles[0]?.role.id || ""}
                                 onChange={(roleId) =>
                                   mutate(
                                     "PATCH",
-                                    { id: u.id, roleId, disabled: u.disabled },
+                                    { id: u.id, roleId: roleId.target.value, disabled: u.disabled },
                                     "Role updated; sessions revoked",
                                   )
                                 }
-                                options={data.roles.map((r: any) => ({
-                                  value: r.id,
-                                  label: r.name,
-                                }))}
-                              />
+                              >{data.roles.map((r: any) => <option key={r.id} value={r.id}>{r.name}</option>)}</select>
                               <Link className="a-button secondary small" href={`/admin/roles?role=${u.roles[0]?.role.id || ""}`}>
-                                Permissions
+                                Manage permissions
                               </Link>
                               <button
+                                type="button"
                                 className="a-button secondary small"
                                 onClick={() =>
                                   mutate(
@@ -427,7 +428,8 @@ export default function SystemScreen({
                               >
                                 {u.disabled ? "Enable" : "Disable"}
                               </button>
-                            </div>
+                              </div>
+                            </details>
                           )}
                         {u.id === admin.id && (
                           <span className="a-chip">You</span>
