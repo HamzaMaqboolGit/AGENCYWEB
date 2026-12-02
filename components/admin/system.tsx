@@ -334,6 +334,7 @@ export default function SystemScreen({
                 <tr>
                   <th>Administrator</th>
                   <th>Role</th>
+                  <th>Permissions</th>
                   <th>Status</th>
                   <th>Last login</th>
                   <th>Two-factor</th>
@@ -361,6 +362,13 @@ export default function SystemScreen({
                         </div>
                       </td>
                       <td>{u.roles.map((r: any) => r.role.name).join(", ")}</td>
+                      <td>
+                        <span className="a-chip">{u.permissions?.length || 0} permissions</span>
+                        <p className="a-permission-summary" title={(u.permissions || []).join(", ")}>
+                          {(u.permissions || []).slice(0, 3).join(" · ") || "No permissions assigned"}
+                          {(u.permissions || []).length > 3 ? " …" : ""}
+                        </p>
+                      </td>
                       <td>
                         <Badge status={u.disabled ? "disabled" : "published"} />
                       </td>
@@ -716,8 +724,7 @@ export default function SystemScreen({
             className="a-form"
             onSubmit={async (e) => {
               e.preventDefault();
-              if (
-                await mutate(
+              const profileSaved = await mutate(
                   "PUT",
                   {
                     id: editingUser.id,
@@ -725,9 +732,12 @@ export default function SystemScreen({
                     image: editingUser.image || "",
                     action: "profile",
                   },
-                  "Administrator updated",
-                )
-              )
+                  "Administrator profile updated",
+                );
+              const roleChanged = editingUser.roleId && editingUser.roleId !== editingUser.roles[0]?.role.id
+                ? await mutate("PATCH", { id: editingUser.id, roleId: editingUser.roleId, disabled: editingUser.disabled }, "Role updated; sessions revoked")
+                : true;
+              if (profileSaved && roleChanged)
                 setEditingUser(null);
             }}
           >
@@ -740,6 +750,24 @@ export default function SystemScreen({
                   setEditingUser({ ...editingUser, name: e.target.value })
                 }
               />
+            </label>
+            <label>
+              Email address
+              <input value={editingUser.email} readOnly aria-readonly="true" />
+              <small className="caption">Email changes require a verified recovery flow.</small>
+            </label>
+            <label>
+              Role and permissions
+              <SelectInput
+                label="Administrator role"
+                value={editingUser.roleId || editingUser.roles[0]?.role.id || ""}
+                onChange={(roleId) => setEditingUser({ ...editingUser, roleId })}
+                options={data.roles.map((r: any) => ({ value: r.id, label: r.name }))}
+              />
+              <small className="caption">
+                Effective access: {editingUser.permissions?.length || 0} permissions
+                {editingUser.permissions?.length ? ` (${editingUser.permissions.slice(0, 4).join(", ")}${editingUser.permissions.length > 4 ? ", …" : ""})` : ""}.
+              </small>
             </label>
             <label>
               Avatar HTTPS URL

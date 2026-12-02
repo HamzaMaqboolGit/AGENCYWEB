@@ -902,7 +902,17 @@
   border-collapse: collapse;
   text-align: left;
   font-size: 12px;
-  min-width: 730px;
+  min-width: 980px;
+}
+.a-table td,
+.a-table th { vertical-align: top; }
+.a-permission-summary {
+  max-width: 260px;
+  margin: 6px 0 0;
+  color: var(--text-secondary);
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.35;
 }
 .a-table th {
   background: var(--background);
@@ -1906,6 +1916,8 @@
   display: flex;
   align-items: center;
   gap: 9px;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 .a-permission-grid input {
   accent-color: var(--text);

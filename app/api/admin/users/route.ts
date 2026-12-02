@@ -6,11 +6,12 @@ import { audit, notify } from "@/lib/cms/store";
 import { z } from "zod";
 import { randomUUID } from "node:crypto";
 import { hash } from "@node-rs/argon2";
+import { permissionKeys } from "@/lib/cms/registry";
 export async function GET(request: NextRequest) {
   try {
     await requireAdmin("users:read", request.headers);
     return NextResponse.json({
-      records: await prisma.user.findMany({
+      records: (await prisma.user.findMany({
         select: {
           id: true,
           name: true,
@@ -25,8 +26,24 @@ export async function GET(request: NextRequest) {
             take: 1,
             select: { createdAt: true },
           },
-          roles: { include: { role: { select: { id: true, name: true } } } },
+          roles: {
+            include: {
+              role: {
+                select: {
+                  id: true,
+                  name: true,
+                  permissions: { include: { permission: { select: { key: true } } } },
+                },
+              },
+            },
+          },
         },
+      })).map((user) => {
+        const roles = user.roles.map((entry) => entry.role);
+        const permissions = roles.some((entry) => entry.name === "Super Admin")
+          ? permissionKeys
+          : [...new Set(roles.flatMap((entry) => entry.permissions.map((p) => p.permission.key)))];
+        return { ...user, permissions };
       }),
       roles: await prisma.role.findMany({ select: { id: true, name: true } }),
     });
