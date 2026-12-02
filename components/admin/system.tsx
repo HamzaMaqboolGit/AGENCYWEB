@@ -735,6 +735,7 @@ export default function SystemScreen({
                     image: editingUser.image || "",
                     email: editingUser.email,
                     ...(editingUser.password ? { password: editingUser.password } : {}),
+                    permissions: editingUser.permissions || [],
                     action: "profile",
                   },
                   "Administrator profile updated",
@@ -786,6 +787,21 @@ export default function SystemScreen({
                 }
               />
             </label>
+            <fieldset className="a-user-permissions-editor">
+              <legend>Individual permissions</legend>
+              <div className="a-permission-grid">
+                {data.permissions?.map((key: string) => (
+                  <label key={key}>
+                    <input
+                      type="checkbox"
+                      checked={(editingUser.permissions || []).includes(key)}
+                      onChange={(e) => setEditingUser({ ...editingUser, permissions: e.target.checked ? [...(editingUser.permissions || []), key] : (editingUser.permissions || []).filter((p: string) => p !== key) })}
+                    />
+                    {key.replace(":", " · ")}
+                  </label>
+                ))}
+              </div>
+            </fieldset>
             <button className="a-button" disabled={busy}>
               Save profile
             </button>

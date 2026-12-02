@@ -22,6 +22,7 @@ model User {
   accounts         Account[]
   twoFactors       TwoFactor[]
   roles            UserRole[]
+  permissions      UserPermission[]
   notifications    NotificationReceipt[]
   preferences      NotificationPreference?
   logs             ActivityLog[]
@@ -112,6 +113,7 @@ model Permission {
   id    String           @id @default(cuid())
   key   String           @unique
   roles RolePermission[]
+  users UserPermission[]
 
   @@map("permissions")
 }
@@ -134,6 +136,16 @@ model UserRole {
 
   @@id([userId, roleId])
   @@map("user_roles")
+}
+
+model UserPermission {
+  userId       String
+  permissionId String
+  user         User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  permission   Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+
+  @@id([userId, permissionId])
+  @@map("user_permissions")
 }
 
 model Notification {

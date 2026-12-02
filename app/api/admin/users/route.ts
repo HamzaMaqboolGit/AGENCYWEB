@@ -37,13 +37,14 @@ export async function GET(request: NextRequest) {
               },
             },
           },
+          permissions: { include: { permission: { select: { key: true } } } },
         },
       })).map((user) => {
         const roles = user.roles.map((entry) => entry.role);
         const permissions = roles.some((entry) => entry.name === "Super Admin")
           ? permissionKeys
           : [...new Set(roles.flatMap((entry) => entry.permissions.map((p) => p.permission.key)))];
-        return { ...user, permissions };
+        return { ...user, permissions: [...new Set([...permissions, ...user.permissions.map((p) => p.permission.key)])] };
       }),
       roles: await prisma.role.findMany({
         select: {
@@ -52,6 +53,7 @@ export async function GET(request: NextRequest) {
           permissions: { include: { permission: { select: { key: true } } } },
         },
       }),
+      permissions: permissionKeys,
     });
   } catch (error) {
     return apiError(error);
@@ -203,6 +205,7 @@ export async function PUT(request: NextRequest) {
         email: z.email().optional(),
         password: z.string().min(12).max(128).optional(),
         image: z.union([z.url(), z.literal("")]).optional(),
+        permissions: z.array(z.string()).optional(),
         action: z.enum(["profile", "revoke"]),
       })
       .parse(raw);
@@ -234,6 +237,11 @@ export async function PUT(request: NextRequest) {
           });
         if (input.email || encodedPassword)
           await tx.session.deleteMany({ where: { userId: input.id } });
+        if (input.permissions) {
+          const valid = await tx.permission.findMany({ where: { key: { in: input.permissions } }, select: { id: true } });
+          await tx.userPermission.deleteMany({ where: { userId: input.id } });
+          if (valid.length) await tx.userPermission.createMany({ data: valid.map((p) => ({ userId: input.id, permissionId: p.id })) });
+        }
       }
       await audit(
         tx,

@@ -24,17 +24,17 @@ export const currentAdmin = cache(async (requestHeaders?: Headers) => {
           role: { include: { permissions: { include: { permission: true } } } },
         },
       },
+      permissions: { include: { permission: true } },
     },
   });
   if (!user || user.disabled) return null;
   const roles = user.roles.map((r) => r.role.name);
+  const directPermissions = user.permissions.map((p) => p.permission.key);
   const permissions = roles.includes("Super Admin")
     ? permissionKeys
     : [
         ...new Set(
-          user.roles.flatMap((r) =>
-            r.role.permissions.map((p) => p.permission.key),
-          ),
+          user.roles.flatMap((r) => r.role.permissions.map((p) => p.permission.key)).concat(directPermissions),
         ),
       ];
   if (!roles.length) return null;
