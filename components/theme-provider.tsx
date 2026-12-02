@@ -10,7 +10,7 @@ import { authClient } from "@/lib/auth-client";
 import { usePathname } from "next/navigation";
 import { normalizeTheme, palettes } from "@/lib/theme";
 const BrandingContext = createContext({
-  name: "Royal Studio",
+  name: "OneDot Technologies",
   logo: "",
   darkLogo: "",
   language: "en",
@@ -20,7 +20,7 @@ const BrandingContext = createContext({
 });
 export const useBranding = () => useContext(BrandingContext);
 const brand = (data: Record<string, unknown>) => ({
-  name: String(data.agencyName || "Royal Studio"),
+  name: String(data.agencyName || "OneDot Technologies"),
   logo: String(data.logo || ""),
   darkLogo: String(data.darkLogo || ""),
   language: String(data.language || "en"),

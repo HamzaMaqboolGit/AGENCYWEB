@@ -32,7 +32,7 @@ export async function sendPasswordReset(email: string, url: string) {
     await transport.sendMail({
       from: process.env.SMTP_FROM,
       to: email,
-      subject: "Reset your Royal Studio password",
+      subject: "Reset your OneDot Technologies password",
       text: `Reset your password using this one-time link (expires in 30 minutes):\n${url}\nIf you did not request this, ignore this message.`,
     });
     return;

@@ -400,7 +400,7 @@ export default function AdminShell({
             )}
             <span className="a-sidebar-wordmark">
               {branding.name}
-              <small>Agency CMS</small>
+              <small>Admin Portal</small>
             </span>
           </Link>
           <button

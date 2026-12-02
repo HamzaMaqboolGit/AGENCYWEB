@@ -126,7 +126,7 @@ async function main() {
         body: a.body.map((p) => `<p>${p}</p>`).join(""),
         image: `/art/project-${a.art}.svg`,
         category: a.category,
-        author: "Royal Studio editorial",
+        author: "OneDot Technologies editorial",
         publishedAt: "2026-11-23T00:00:00.000Z",
         featured: i === 0,
       },
@@ -251,7 +251,7 @@ async function main() {
     );
   }
   await put("settings", "general", "Agency settings", "", {
-    agencyName: "Royal Studio",
+    agencyName: "OneDot Technologies",
     email: "",
     phone: "",
     bookingUrl: "/contact",
@@ -259,12 +259,12 @@ async function main() {
     socialLinks: [],
   });
   await put("footer", "footer", "Footer", "", {
-    copyright: "Royal Studio. All rights reserved.",
+    copyright: "OneDot Technologies. All rights reserved.",
     tagline: "Independent minds. Considered design.",
     socialLinks: [],
   });
   await put("seo", "seo", "Default SEO", "", {
-    seoTitle: "Royal Studio — Independent design & development",
+    seoTitle: "OneDot Technologies — Independent design & development",
     seoDescription:
       "Thoughtful design, distinctive brands and digital experiences.",
   });

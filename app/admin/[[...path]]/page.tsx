@@ -6,7 +6,7 @@ import Login from "@/components/admin/login";
 import AdminWorkspace from "@/components/admin/workspace";
 export const dynamic = "force-dynamic";
 export const metadata = {
-  title: "Agency CMS",
+  title: "OneDot Technologies Admin",
   robots: { index: false, follow: false },
 };
 export default async function AdminPage({

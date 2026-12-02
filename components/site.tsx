@@ -26,7 +26,7 @@ export function Logo() {
     <Link
       href="/"
       className="logo"
-      aria-label={`${settings?.agencyName || "Royal Studio"} home`}
+      aria-label={`${settings?.agencyName || "OneDot Technologies"} home`}
     >
       {settings?.logo ? (
         <img src={settings.logo} alt="" width={32} height={32} />
@@ -37,7 +37,7 @@ export function Logo() {
         </span>
       )}
       <span className="brand-name">
-        {settings?.agencyName || "Royal Studio"}
+        {settings?.agencyName || "OneDot Technologies"}
       </span>
     </Link>
   );
@@ -757,7 +757,7 @@ export function Footer() {
         </div>
         <div className="footer-bottom">
           <span>
-            © {new Date().getFullYear()} {settings?.copyright || "Royal Studio"}
+            © {new Date().getFullYear()} {settings?.copyright || "OneDot Technologies"}
           </span>
           <div>
             <Link href={settings?.privacyUrl || "/privacy"}>

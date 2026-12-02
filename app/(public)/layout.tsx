@@ -10,8 +10,8 @@ export async function generateMetadata() {
     seo = data.seo[0]?.data;
   return {
     title: {
-      default: seo?.seoTitle || settings?.agencyName || "Royal Studio",
-      template: `%s — ${settings?.agencyName || "Royal Studio"}`,
+      default: seo?.seoTitle || settings?.agencyName || "OneDot Technologies",
+      template: `%s — ${settings?.agencyName || "OneDot Technologies"}`,
     },
     description: seo?.seoDescription,
     icons: settings?.favicon ? { icon: settings.favicon } : undefined,

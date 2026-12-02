@@ -31,7 +31,7 @@ export default async function Page({
       <StructuredData record={record} />
       <section className="page-hero container">
         <span className="eyebrow">
-          {data.settings[0]?.data.agencyName || "ROYAL STUDIO"} /{" "}
+          {data.settings[0]?.data.agencyName || "ONEDOT TECHNOLOGIES"} /{" "}
           {page.toUpperCase()}
         </span>
         <h1>{record.title}</h1>

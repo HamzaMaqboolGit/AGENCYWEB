@@ -1,5 +1,5 @@
 export const brand = {
-  name: "royal studio",
+  name: "onedot technologies",
   booking: process.env.NEXT_PUBLIC_BOOKING_URL || "/contact",
 };
 export const projects = [

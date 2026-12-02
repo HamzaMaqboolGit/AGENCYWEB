@@ -153,7 +153,7 @@ export default function Login({
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.15 }}
         >
-          <span className="a-login-kicker">ROYAL STUDIO / AGENCY CMS</span>
+          <span className="a-login-kicker">ONEDOT TECHNOLOGIES / ADMIN PORTAL</span>
           <h2>
             {twoFactor
               ? "One more step."

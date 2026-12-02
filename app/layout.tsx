@@ -27,12 +27,12 @@ export const metadata: Metadata = {
     process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
   ),
   title: {
-    default: "Royal Studio — Thoughtful design. Lasting impact.",
-    template: "%s — Royal Studio",
+    default: "OneDot Technologies — Thoughtful digital experiences.",
+    template: "%s — OneDot Technologies",
   },
   description:
     "Independent digital design and development. We turn ambitious ideas into distinctive brands and thoughtful websites.",
-  openGraph: { type: "website", siteName: "Royal Studio" },
+  openGraph: { type: "website", siteName: "OneDot Technologies" },
 };
 export default async function RootLayout({
   children,

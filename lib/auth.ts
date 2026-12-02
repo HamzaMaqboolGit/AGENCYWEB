@@ -13,7 +13,7 @@ const loginKey = (email: unknown) =>
     .update(typeof email === "string" ? email.toLowerCase() : "")
     .digest("hex");
 export const auth = betterAuth({
-  appName: "Royal Studio CMS",
+  appName: "OneDot Technologies",
   baseURL: process.env.BETTER_AUTH_URL || process.env.NEXT_PUBLIC_SITE_URL,
   secret: process.env.BETTER_AUTH_SECRET,
   database: prismaAdapter(prisma, { provider: "mysql", transaction: true }),
@@ -211,9 +211,9 @@ export const auth = betterAuth({
     },
   },
   plugins: [
-    twoFactor({ issuer: "Royal Studio CMS" }),
+      twoFactor({ issuer: "OneDot Technologies" }),
     passkey({
-      rpName: "Royal Studio CMS",
+      rpName: "OneDot Technologies",
       authenticatorSelection: {
         residentKey: "required",
         userVerification: "required",
