@@ -93,10 +93,12 @@ export const auth = betterAuth({
         if (
           !owner ||
           owner.disabled ||
-          !owner.roles.some((r) =>
-            r.role.permissions.some(
-              (p) => p.permission.key === "security:read",
-            ),
+          !owner.roles.some(
+            (r) =>
+              r.role.name === "Super Admin" ||
+              r.role.permissions.some(
+                (p) => p.permission.key === "security:read",
+              ),
           )
         )
           throw new APIError("FORBIDDEN", {

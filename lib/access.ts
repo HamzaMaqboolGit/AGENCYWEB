@@ -2,6 +2,7 @@ import { cache } from "react";
 import { headers } from "next/headers";
 import { auth } from "./auth";
 import { prisma } from "./prisma";
+import { permissionKeys } from "./cms/registry";
 export class HttpError extends Error {
   constructor(
     public status: number,
@@ -27,13 +28,15 @@ export const currentAdmin = cache(async (requestHeaders?: Headers) => {
   });
   if (!user || user.disabled) return null;
   const roles = user.roles.map((r) => r.role.name);
-  const permissions = [
-    ...new Set(
-      user.roles.flatMap((r) =>
-        r.role.permissions.map((p) => p.permission.key),
-      ),
-    ),
-  ];
+  const permissions = roles.includes("Super Admin")
+    ? permissionKeys
+    : [
+        ...new Set(
+          user.roles.flatMap((r) =>
+            r.role.permissions.map((p) => p.permission.key),
+          ),
+        ),
+      ];
   if (!roles.length) return null;
   return {
     id: user.id,
