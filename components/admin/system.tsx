@@ -329,7 +329,7 @@ export default function SystemScreen({
             </label>
           </div>
           <div className="a-table-wrap">
-            <table className="a-table">
+            <table className={`a-table ${screen === "users" ? "a-users-table" : ""}`}>
               <thead>
                 <tr>
                   <th>Administrator</th>
@@ -406,6 +406,9 @@ export default function SystemScreen({
                                   label: r.name,
                                 }))}
                               />
+                              <Link className="a-button secondary small" href={`/admin/roles?role=${u.roles[0]?.role.id || ""}`}>
+                                Permissions
+                              </Link>
                               <button
                                 className="a-button secondary small"
                                 onClick={() =>
@@ -730,6 +733,8 @@ export default function SystemScreen({
                     id: editingUser.id,
                     name: editingUser.name,
                     image: editingUser.image || "",
+                    email: editingUser.email,
+                    ...(editingUser.password ? { password: editingUser.password } : {}),
                     action: "profile",
                   },
                   "Administrator profile updated",
@@ -753,8 +758,11 @@ export default function SystemScreen({
             </label>
             <label>
               Email address
-              <input value={editingUser.email} readOnly aria-readonly="true" />
-              <small className="caption">Email changes require a verified recovery flow.</small>
+              <input value={editingUser.email} onChange={(e) => setEditingUser({ ...editingUser, email: e.target.value })} type="email" required />
+            </label>
+            <label>
+              New password (optional, 12+ characters)
+              <input value={editingUser.password || ""} onChange={(e) => setEditingUser({ ...editingUser, password: e.target.value })} type="password" minLength={12} autoComplete="new-password" />
             </label>
             <label>
               Role and permissions

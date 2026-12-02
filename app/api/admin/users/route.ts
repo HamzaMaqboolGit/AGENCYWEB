@@ -45,7 +45,13 @@ export async function GET(request: NextRequest) {
           : [...new Set(roles.flatMap((entry) => entry.permissions.map((p) => p.permission.key)))];
         return { ...user, permissions };
       }),
-      roles: await prisma.role.findMany({ select: { id: true, name: true } }),
+      roles: await prisma.role.findMany({
+        select: {
+          id: true,
+          name: true,
+          permissions: { include: { permission: { select: { key: true } } } },
+        },
+      }),
     });
   } catch (error) {
     return apiError(error);
@@ -194,20 +200,41 @@ export async function PUT(request: NextRequest) {
       .object({
         id: z.string(),
         name: z.string().trim().min(2).max(100).optional(),
+        email: z.email().optional(),
+        password: z.string().min(12).max(128).optional(),
         image: z.union([z.url(), z.literal("")]).optional(),
         action: z.enum(["profile", "revoke"]),
       })
       .parse(raw);
     if (input.image && !input.image.startsWith("https://"))
       throw new HttpError(400, "Avatar URL must use HTTPS.");
+    if ((input.email || input.password) && !admin.roles.includes("Super Admin"))
+      throw new HttpError(403, "Only a Super Admin can change login credentials.");
+    if (input.id === admin.id && (input.email || input.password))
+      throw new HttpError(400, "You cannot change your own email or password here.");
+    const encodedPassword = input.password
+      ? await hash(input.password, { algorithm: 2, memoryCost: 19456, timeCost: 2, parallelism: 1 })
+      : undefined;
     await prisma.$transaction(async (tx) => {
       if (input.action === "revoke")
         await tx.session.deleteMany({ where: { userId: input.id } });
-      else
+      else {
         await tx.user.update({
           where: { id: input.id },
-          data: { name: input.name, image: input.image || null },
+          data: {
+            name: input.name,
+            email: input.email?.toLowerCase(),
+            image: input.image || null,
+          },
         });
+        if (encodedPassword)
+          await tx.account.updateMany({
+            where: { userId: input.id, providerId: "credential" },
+            data: { password: encodedPassword },
+          });
+        if (input.email || encodedPassword)
+          await tx.session.deleteMany({ where: { userId: input.id } });
+      }
       await audit(
         tx,
         admin.id,
