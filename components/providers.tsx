@@ -7,6 +7,7 @@ export default function Providers({ children }: { children: React.ReactNode }) {
       {children}
       <Toaster
         position="top-right"
+        richColors
         closeButton
         visibleToasts={3}
         duration={4500}

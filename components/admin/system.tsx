@@ -204,7 +204,7 @@ export default function SystemScreen({
                   key={r.notificationId}
                   className={`a-notice-row ${!r.readAt ? "unread" : ""}`}
                 >
-                  <span className="a-metric-icon">
+                  <span className={`a-metric-icon a-notification-icon ${r.notification.type || "info"}`}>
                     <Bell size={20} />
                   </span>
                   <div>

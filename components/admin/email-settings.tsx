@@ -258,7 +258,7 @@ export default function EmailSettings() {
                 }
               />
             </label>
-            <div className="a-button-row" style={{ margin: "16px 0" }}>
+            <div className="a-button-row a-email-mode-row" style={{ margin: "16px 0" }}>
               <button
                 type="button"
                 className="a-button secondary"
